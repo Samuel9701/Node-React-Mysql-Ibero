@@ -1,0 +1,409 @@
+/* =========================
+   🎨 PALETA DE COLORES
+========================= */
+:root {
+  --primary-gradient: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+  --accent: #ff7675;
+  --accent-soft: rgba(255, 118, 117, 0.15);
+
+  --success: #2ecc71;
+  --danger: #ff6b6b;
+
+  --text-main: #1f2933;
+  --bg-app: #f8fafc;
+  --white: #ffffff;
+}
+
+/* =========================
+   🌈 FONDO + CENTRADO
+========================= */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+
+  background: linear-gradient(
+    120deg,
+    #f8fafc,
+    #e0f2fe,
+    #fff7ed,
+    #ecfeff
+  );
+  background-size: 400% 400%;
+  animation: gradientBG 18s ease infinite;
+
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Burbujas decorativas */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  z-index: -1;
+}
+
+body::before {
+  top: -120px;
+  right: -120px;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(0, 198, 255, 0.25), transparent 70%);
+}
+
+body::after {
+  bottom: -100px;
+  left: -100px;
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(255, 118, 117, 0.2), transparent 70%);
+}
+
+/* =========================
+   🧊 TARJETA GLASS
+========================= */
+.card {
+  width: 100%;
+  max-width: 520px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.1),
+    0 0 0 1px rgba(255, 255, 255, 0.5);
+  overflow: hidden;
+  animation: fadeIn 0.8s ease-out;
+}
+
+/* =========================
+   🧠 HEADER
+========================= */
+.card-header {
+  background: var(--primary-gradient);
+  padding: 34px 32px;
+  color: white;
+  text-align: center;
+}
+
+.card-header h2 {
+  margin: 0;
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+}
+
+/* =========================
+   ✍️ CONTENIDO FORM
+========================= */
+.form-content {
+  padding: 38px 34px;
+}
+
+/* =========================
+   🏷️ LABELS
+========================= */
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  font-size: 0.7rem;
+  color: #64748b;
+}
+
+/* =========================
+   ✏️ INPUTS
+========================= */
+input {
+  width: 100%;
+  padding: 14px 18px;
+  margin-bottom: 22px;
+  border-radius: 14px;
+  border: 2px solid #e5e7eb;
+  background: white;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+input::placeholder {
+  color: #9ca3af;
+}
+
+input:focus {
+  outline: none;
+  border-color: #00c6ff;
+  box-shadow: 0 0 0 4px rgba(0, 198, 255, 0.25);
+}
+
+/* =========================
+   🚀 BOTONES
+========================= */
+.footer-btns {
+  display: flex;
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.btn {
+  height: 52px;
+  padding: 0 28px;
+  border-radius: 16px;
+  border: none;
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Principal */
+.btn-register {
+  flex: 2;
+  background: var(--primary-gradient);
+  color: white;
+  box-shadow: 0 12px 28px rgba(0, 114, 255, 0.45);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-register::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 25%;
+  height: 200%;
+  background: rgba(255, 255, 255, 0.35);
+  transform: rotate(30deg);
+  transition: 0.6s;
+}
+
+.btn-register:hover::after {
+  left: 130%;
+}
+
+/* Secundarios */
+.btn-update {
+  flex: 2;
+  background: #0f172a;
+  color: white;
+}
+
+.btn-cancel {
+  flex: 1;
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.2);
+}
+
+/* =========================
+   🏷️ BADGES
+========================= */
+.badge {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.75rem;
+}
+
+/* =========================
+   ✨ ANIMACIONES
+========================= */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* =========================
+   📦 CONTENEDOR PRINCIPAL
+========================= */
+.container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  animation: fadeIn 0.8s ease-out;
+}
+
+.container .card,
+.container .list-container {
+  width: 100%;
+}
+
+/* =========================
+   📋 TABLA DE EMPLEADOS
+========================= */
+.list-container {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(255, 255, 255, 0.5);
+  overflow: hidden;
+  animation: fadeIn 0.6s ease-out 0.15s both;
+}
+
+.styled-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.styled-table thead {
+  background: var(--primary-gradient);
+  color: white;
+}
+
+.styled-table th {
+  padding: 18px 20px;
+  text-align: left;
+  font-weight: 800;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.styled-table th:last-child {
+  text-align: center;
+}
+
+.styled-table tbody tr {
+  transition: background 0.2s ease;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.styled-table tbody tr:nth-child(even) {
+  background: rgba(248, 250, 252, 0.8);
+}
+
+.styled-table tbody tr:hover {
+  background: rgba(0, 198, 255, 0.06);
+}
+
+.styled-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.styled-table td {
+  padding: 16px 20px;
+  color: var(--text-main);
+  font-weight: 500;
+  vertical-align: middle;
+}
+
+.styled-table td strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.styled-table .actions {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.styled-table .actions .btn-table {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  margin: 0 4px;
+}
+
+.styled-table .actions .btn-table.edit {
+  background: rgba(0, 198, 255, 0.15);
+  color: #0072ff;
+}
+
+.styled-table .actions .btn-table.edit:hover {
+  background: rgba(0, 198, 255, 0.3);
+  transform: scale(1.08);
+  box-shadow: 0 4px 12px rgba(0, 114, 255, 0.3);
+}
+
+.styled-table .actions .btn-table.delete {
+  background: rgba(255, 107, 107, 0.12);
+  color: var(--danger);
+}
+
+.styled-table .actions .btn-table.delete:hover {
+  background: rgba(255, 107, 107, 0.25);
+  transform: scale(1.08);
+  box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+}
+
+.empty-row td {
+  padding: 48px 24px;
+  text-align: center;
+  color: #64748b;
+  font-size: 1rem;
+  font-weight: 500;
+  background: rgba(248, 250, 252, 0.6);
+}
+
+/* =========================
+   📱 RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+  .card {
+    max-width: 100%;
+  }
+
+  .form-content {
+    padding: 32px 24px;
+  }
+
+  .list-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .styled-table {
+    font-size: 0.85rem;
+    min-width: 600px;
+  }
+
+  .styled-table th,
+  .styled-table td {
+    padding: 12px 14px;
+  }
+
+  .styled-table .actions .btn-table {
+    width: 36px;
+    height: 36px;
+    margin: 0 2px;
+  }
+}
